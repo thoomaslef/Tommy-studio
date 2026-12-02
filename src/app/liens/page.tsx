@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    description: 'Tous les projets de Thomas Lefevre : Tommy Studio, Tommy Prospector et KUBB: Kings.',
+    description: 'Tous les projets de Thomas Lefevre : Tommy Studio, Tommy Prospector, KUBB: Kings et Cavale.',
     path: '/liens',
     shareTitle: 'Thomas Lefevre — mes projets',
   }),
@@ -36,6 +36,12 @@ const PROJECTS: Project[] = [
     text: 'Le jeu de Kubb sur mobile : solo contre l’IA, à plusieurs ou en ligne.',
     href: 'https://thoomaslef.github.io/kubb-kings/',
     icon: <Image src="/liens/kubb-kings.png" alt="" width={56} height={56} className="h-full w-full rounded-2xl" />,
+  },
+  {
+    name: 'Cavale',
+    text: 'FPS d’arène gratuit pour Windows : l’Unité contre la Résistance, jusqu’à 10 joueurs en ligne.',
+    href: 'https://cavale-nine.vercel.app',
+    icon: <Image src="/liens/cavale.png" alt="" width={56} height={56} className="h-full w-full rounded-2xl" />,
   },
 ];
 
