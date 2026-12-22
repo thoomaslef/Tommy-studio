@@ -138,7 +138,7 @@ export default function Home() {
                 Une seule application pour installer, lancer et mettre à jour tous nos jeux sur PC. Tu joues à Cavale ? Tu découvriras les prochains jeux du studio dès leur sortie.
               </p>
               <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                <Button href={LAUNCHER.zip} size="lg">
+                <Button href={LAUNCHER.setup} size="lg">
                   Télécharger le launcher
                 </Button>
                 <span className="whitespace-nowrap text-xs text-muted">
@@ -176,8 +176,8 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="mt-8 text-center text-xs leading-relaxed text-muted">
-                  Dézippe le dossier et lance TommyLauncher.exe. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations
-                  complémentaires » puis « Exécuter quand même ».
+                  Lance TommyLauncher-Setup.exe : l&apos;installation prend quelques secondes, sans droits administrateur. Si Windows affiche
+                  « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ».
                 </p>
               </div>
             </AnimatedSection>
