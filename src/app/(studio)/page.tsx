@@ -4,6 +4,7 @@ import Button from '@/components/Button';
 import SectionHeading from '@/components/SectionHeading';
 import AnimatedSection from '@/components/AnimatedSection';
 import { DISCORD_URL, GAMES } from '@/lib/games';
+import { LAUNCHER } from '@/lib/launcher';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -129,13 +130,21 @@ export default function Home() {
         <div className="relative section-container">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <AnimatedSection direction="left">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Bientôt</span>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Nouveau</span>
               <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
                 Le launcher <span className="gradient-text">Tommy Studio</span>
               </h2>
               <p className="mt-6 text-base leading-relaxed text-muted">
                 Une seule application pour installer, lancer et mettre à jour tous nos jeux sur PC. Tu joues à Cavale ? Tu découvriras les prochains jeux du studio dès leur sortie.
               </p>
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                <Button href={LAUNCHER.zip} size="lg">
+                  Télécharger le launcher
+                </Button>
+                <span className="whitespace-nowrap text-xs text-muted">
+                  Windows 10 / 11 · {LAUNCHER.sizeMb} Mo · version {LAUNCHER.version}
+                </span>
+              </div>
               <ul className="mt-8 space-y-4">
                 {launcherPoints.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-muted">
@@ -166,12 +175,9 @@ export default function Home() {
                     Les prochains jeux du studio
                   </div>
                 </div>
-                <p className="mt-8 text-center text-sm text-muted">
-                  Pour être prévenu de sa sortie,{' '}
-                  <a href={DISCORD_URL} target="_blank" rel="noopener" className="font-semibold text-accent hover:text-accent-light">
-                    rejoins le Discord
-                  </a>
-                  .
+                <p className="mt-8 text-center text-xs leading-relaxed text-muted">
+                  Dézippe le dossier et lance TommyLauncher.exe. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations
+                  complémentaires » puis « Exécuter quand même ».
                 </p>
               </div>
             </AnimatedSection>

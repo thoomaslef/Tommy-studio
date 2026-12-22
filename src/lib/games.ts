@@ -24,6 +24,10 @@ export type Game = {
   links: GameLink[];
   /** Petite fiche technique : [libellé, valeur] */
   facts: [string, string][];
+  /** Launcher : version Windows à installer (archive de la release, exécutable dans l'archive, adresse
+   *  du version.json du jeu pour connaître la dernière version), ou jeu à ouvrir dans le navigateur. */
+  windows?: { zip: string; exe: string; versionUrl: string; fallbackVersion: string; sizeMb: number };
+  web?: string;
 };
 
 export const DISCORD_URL = 'https://discord.gg/aj9rHRDNE';
@@ -63,6 +67,13 @@ export const GAMES: Game[] = [
       { label: 'Site du jeu', href: 'https://cavale-nine.vercel.app' },
       { label: 'itch.io', href: 'https://thoomaslef.itch.io/cavale' },
     ],
+    windows: {
+      zip: 'https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip',
+      exe: 'Cavale.exe',
+      versionUrl: 'https://cavale-nine.vercel.app/version.json',
+      fallbackVersion: '0.9.14',
+      sizeMb: 179,
+    },
     facts: [
       ['Plateforme', 'Windows 10 / 11'],
       ['Joueurs', '1 à 10, en ligne ou contre des bots'],
@@ -97,6 +108,7 @@ export const GAMES: Game[] = [
     ],
     play: { label: 'Jouer dans le navigateur', href: 'https://thoomaslef.github.io/kubb-kings/' },
     links: [],
+    web: 'https://thoomaslef.github.io/kubb-kings/',
     facts: [
       ['Plateforme', 'Téléphone (et navigateur)'],
       ['Joueurs', '1 à 4 sur le même téléphone, 2 en ligne'],

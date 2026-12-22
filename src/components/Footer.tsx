@@ -52,7 +52,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link href="/#launcher" className={linkClass}>
-                  Launcher (bientôt)
+                  Launcher
                 </Link>
               </li>
             </ul>

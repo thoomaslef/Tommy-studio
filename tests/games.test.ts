@@ -27,3 +27,15 @@ describe('fiches des jeux', () => {
     }
   });
 });
+
+describe('catalogue du launcher', () => {
+  it('chaque jeu a une version Windows ou une adresse web', () => {
+    for (const g of GAMES) {
+      expect(Boolean(g.windows) || Boolean(g.web), g.slug).toBe(true);
+      if (g.windows) {
+        expect(g.windows.zip).toMatch(/^https:\/\//);
+        expect(g.windows.exe).toMatch(/^[^./][^:]*\.exe$/);
+      }
+    }
+  });
+});
