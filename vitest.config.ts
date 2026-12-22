@@ -5,8 +5,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      // « server-only » interdit l'import côté navigateur ; inutile dans les tests
-      'server-only': fileURLToPath(new URL('./tests/server-only-stub.ts', import.meta.url)),
     },
   },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },

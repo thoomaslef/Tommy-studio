@@ -1,170 +1,143 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import SectionHeading from '@/components/SectionHeading';
 import AnimatedSection from '@/components/AnimatedSection';
-import { GUARANTEE_DAYS, HOSTING_RENEWAL_PRICE, SITE_PRICE, formatEuro } from '@/lib/offer';
+import { DISCORD_URL, GAMES } from '@/lib/games';
 import { pageMetadata } from '@/lib/seo';
-import { whatsappUrl } from '@/lib/contact';
 
 export const metadata = pageMetadata({
-  description: `Création de site internet pour artisans du bâtiment : plombier, électricien, maçon, couvreur… Votre site pro en 10 minutes, aperçu gratuit, ${formatEuro(SITE_PRICE)} la première année hébergement compris.`,
+  description: 'Tommy Studio, studio de jeux vidéo indépendant à Caen : Cavale, le FPS d’arène gratuit sur PC, et KUBB: Kings, le duel de lancer sur téléphone. Gratuits, sans publicité, sans pay-to-win.',
   path: '/',
-  shareTitle: 'Le site de votre entreprise du bâtiment, prêt en 10 minutes',
+  shareTitle: 'Tommy Studio — studio de jeux vidéo indépendant',
 });
 
-const steps = [
-  { title: 'Choisissez votre métier', text: 'Plombier, électricien, maçon, couvreur, peintre, paysagiste… Vos services sont déjà pré-remplis.' },
-  { title: 'Ajoutez vos infos et vos photos', text: 'Nom, ville, zone d’intervention, téléphone, photos de chantiers depuis votre téléphone.' },
-  { title: 'Regardez l’aperçu et ajustez', text: 'Votre site se construit sous vos yeux. Changez le modèle, les couleurs, les textes, autant que vous voulez.' },
-  { title: 'Publiez quand il vous plaît', text: `${formatEuro(SITE_PRICE)} la première année, hébergement compris. Votre site est en ligne aussitôt, à l’adresse votre-entreprise.tommy-studio.pro.` },
+const launcherPoints = [
+  'Tous les jeux du studio au même endroit, installés en un clic',
+  'Les mises à jour se font toutes seules, pour chaque jeu',
+  'Les nouveaux jeux y apparaissent dès leur sortie',
+  'Gratuit, léger, sans compte obligatoire',
 ];
 
-const included = [
-  'Un site complet sur une page : présentation, services, réalisations, avis, zone d’intervention, contact',
-  'Parfait sur téléphone, avec bouton « Appeler » toujours visible',
-  'Optimisé pour Google : métier, ville et communes desservies',
-  'Mentions légales intégrées (SIRET, assurance)',
-  'Hébergement compris la première année, adresse votre-entreprise.tommy-studio.pro',
-  'Modifiable à tout moment depuis votre lien privé',
-];
-
-const demos = [
-  { slug: 'plomberie-durand', name: 'Durand Plomberie', label: 'Plombier · Classique', img: '/home/demo-plombier.webp' },
-  { slug: 'toitures-leroy', name: 'Toitures Leroy', label: 'Couvreur · Robuste', img: '/home/demo-couvreur.webp' },
-  { slug: 'jardins-morel', name: 'Les Jardins de Morel', label: 'Paysagiste · Moderne', img: '/home/demo-paysagiste.webp' },
-];
-
-const faq = [
-  { q: 'Combien ça coûte ?', a: `${formatEuro(SITE_PRICE)} à la publication, hébergement compris la première année. Ensuite, ${formatEuro(HOSTING_RENEWAL_PRICE)} par an pour garder votre site en ligne, sans engagement : vous êtes prévenu avant chaque échéance et vous arrêtez quand vous voulez.` },
-  { q: 'C’est pour qui ?', a: 'Pour les professionnels : artisans, entrepreneurs et sociétés du bâtiment. Votre numéro SIRET vous sera demandé avant la publication.' },
-  { q: 'Et si le site ne me convient pas après publication ?', a: `Vous êtes remboursé : satisfait ou remboursé ${GUARANTEE_DAYS} jours après la mise en ligne. Écrivez-moi un message, par email ou sur WhatsApp, sans avoir à vous justifier.` },
-  { q: 'Je dois payer pour essayer ?', a: 'Non. Vous créez votre site et vous voyez l’aperçu gratuitement. Vous ne payez que si vous décidez de le publier.' },
-  { q: 'Combien de temps ça prend ?', a: 'Une dizaine de minutes pour remplir vos infos et ajouter vos photos. Dès le paiement confirmé, votre site est en ligne automatiquement.' },
-  { q: 'Je n’ai pas encore de photos ou de logo.', a: 'Ce n’est pas bloquant : le site affiche des visuels aux couleurs de votre entreprise et le nom de votre société à la place du logo. Vous pourrez ajouter vos photos plus tard.' },
-  { q: 'Puis-je utiliser mon propre nom de domaine ?', a: 'Oui. Votre site est d’abord en ligne sur votre-entreprise.tommy-studio.pro. Si vous avez ou achetez un nom de domaine (environ 10 € par an), on vous explique comment le brancher.' },
-  { q: 'Mon site sera-t-il visible sur Google ?', a: 'Il est construit pour : votre métier, votre ville et vos communes sont bien indiqués à Google. Personne ne peut garantir une première place, mais c’est la base indispensable.' },
-  { q: 'Et si je veux changer quelque chose ?', a: 'Vous gardez un lien privé pour modifier vos textes, services et photos quand vous voulez.' },
+const values = [
+  { title: 'Gratuits', text: 'Tous nos jeux se jouent gratuitement. La boutique, quand il y en a une, ne vend que de l’apparence.' },
+  { title: 'Sans pay-to-win', text: 'Personne n’achète la victoire : seul ton niveau compte.' },
+  { title: 'Mis à jour souvent', text: 'Nouvelles maps, modes et tenues à chaque version, en écoutant les joueurs sur Discord.' },
 ];
 
 export default function Home() {
+  const [cavale, kubb] = GAMES;
   return (
     <>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern" />
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent" />
-        <div className="relative section-container grid items-center gap-8 pt-24 pb-16 sm:gap-14 sm:pt-40 sm:pb-20 lg:grid-cols-2 lg:gap-10">
+        <div className="relative section-container grid items-center gap-10 pt-28 pb-16 sm:gap-14 sm:pt-40 sm:pb-20 lg:grid-cols-2 lg:gap-12">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-accent-light sm:px-5 sm:py-2 sm:text-xs">
-              Site internet pour artisans du bâtiment
+              Studio de jeux vidéo indépendant
             </span>
             <h1 className="mt-5 text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-foreground sm:mt-8 sm:text-6xl">
-              Le site de votre entreprise,
+              Des jeux faits avec soin,
               <br />
-              <span className="gradient-text">prêt en 10 minutes.</span>
+              <span className="gradient-text">gratuits et sans pay-to-win.</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:mt-7 sm:text-lg lg:mx-0">
-              Un site internet professionnel et pas cher pour votre entreprise.
-              <span className="hidden sm:inline"> Entrez vos infos, ajoutez vos photos : votre site se construit sous vos yeux. Aucun rendez-vous, aucun engagement.</span>{' '}
-              Vous ne payez que s’il vous plaît.
+              Tommy Studio crée des jeux à jouer entre amis : un FPS d’arène nerveux sur PC, un duel d’adresse sur téléphone, et d’autres à venir.
             </p>
             <div className="mt-6 flex flex-col items-center gap-3 sm:mt-10 sm:flex-row sm:justify-center sm:gap-4 lg:justify-start">
-              <Button href="/creer" size="lg" className="cta-pulse">
-                Créer mon site
+              <Button href="/#jeux" size="lg" className="cta-pulse">
+                Découvrir nos jeux
               </Button>
-              <Button href="/modeles" variant="secondary" size="lg">
-                Voir des exemples
+              <Button href={DISCORD_URL} variant="secondary" size="lg" external>
+                Rejoindre le Discord
               </Button>
             </div>
             <p className="mt-4 text-xs tracking-wide text-muted sm:mt-5">
-              <strong className="text-foreground">Aperçu gratuit</strong> · {formatEuro(SITE_PRICE)} la 1re année, hébergement compris · satisfait ou remboursé {GUARANTEE_DAYS} jours
+              <strong className="text-foreground">{GAMES.length} jeux</strong> · gratuits · sans publicité
             </p>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[18rem] justify-center gap-3 sm:max-w-md sm:gap-4 lg:max-w-none">
-            {demos.map((d, i) => (
-              <div
-                key={d.slug}
-                className={`w-1/3 overflow-hidden rounded-[1.6rem] border border-white/10 bg-surface shadow-2xl shadow-black/50 ${i === 1 ? '-translate-y-3 sm:-translate-y-6' : 'translate-y-3 sm:translate-y-6'}`}
-              >
-                <img src={`/home/mobile-${d.slug}.webp`} alt={`Exemple de site : ${d.name}`} className="block w-full" width={390} height={844} />
-              </div>
-            ))}
+          {/* Visuel : Cavale en grand, KUBB: Kings sur un téléphone par-dessus */}
+          <div className="relative mx-auto w-full max-w-xl pb-10 sm:pb-16">
+            <Link href={`/jeux/${cavale.slug}`} className="block gradient-border overflow-hidden rounded-[1.6rem] bg-surface shadow-2xl shadow-black/50 glow">
+              <Image src={cavale.cover.src} alt={cavale.cover.alt} width={cavale.cover.w} height={cavale.cover.h} priority sizes="(min-width: 1024px) 560px, 100vw" className="block aspect-video w-full object-cover" />
+            </Link>
+            <Link
+              href={`/jeux/${kubb.slug}`}
+              className="absolute -bottom-2 right-3 w-[28%] overflow-hidden rounded-[1.4rem] border border-white/10 bg-surface shadow-2xl shadow-black/60 animate-float-slow sm:right-6"
+            >
+              <Image src={kubb.shots[0].src} alt={kubb.shots[0].alt} width={kubb.shots[0].w} height={kubb.shots[0].h} sizes="160px" className="block w-full" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ===== COMMENT ÇA MARCHE ===== */}
-      <section id="comment" className="relative section-spacing scroll-mt-24">
+      {/* ===== NOS JEUX ===== */}
+      <section id="jeux" className="relative section-spacing scroll-mt-24">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/50 to-transparent" />
         <div className="section-container">
-          <SectionHeading label="Comment ça marche" title="Votre site en" titleAccent="4 étapes" description="Tout se fait en ligne, depuis votre téléphone ou votre ordinateur." />
-          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title}>
-                <AnimatedSection delay={i * 0.08} className="h-full">
-                  <div className="h-full rounded-2xl border border-border/30 bg-surface-light p-7">
-                    <span className="text-5xl font-black gradient-text opacity-40 leading-none">{i + 1}</span>
-                    <h3 className="mt-5 text-base font-bold text-foreground">{s.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
+          <SectionHeading label="Nos jeux" title="Choisis ta" titleAccent="prochaine partie" description="Chaque jeu a sa page : présentation, images, et le bouton pour jouer tout de suite." />
+          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+            {GAMES.map((g, i) => (
+              <AnimatedSection key={g.slug} delay={i * 0.1} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-border/40 bg-surface-light transition hover:border-accent/40">
+                  <Link href={`/jeux/${g.slug}`} className="relative block overflow-hidden bg-background">
+                    <Image
+                      src={g.cover.src}
+                      alt={g.cover.alt}
+                      width={g.cover.w}
+                      height={g.cover.h}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="aspect-video w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-background/80 px-3 py-1 text-[11px] font-semibold text-accent-light backdrop-blur">
+                      {g.status}
+                    </span>
+                  </Link>
+                  <div className="flex flex-1 flex-col p-7">
+                    <div className="flex items-center gap-4">
+                      <Image src={g.icon} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl" />
+                      <div>
+                        <h3 className="text-2xl font-extrabold text-foreground">{g.name}</h3>
+                        <p className="text-xs uppercase tracking-[0.15em] text-muted">
+                          {g.genre} · {g.platforms.join(' · ')}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-5 flex-1 text-sm leading-relaxed text-muted">{g.tagline}</p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <Button href={g.play.href} size="sm" external>
+                        {g.play.label}
+                      </Button>
+                      <Button href={`/jeux/${g.slug}`} variant="secondary" size="sm">
+                        Voir le jeu
+                      </Button>
+                    </div>
                   </div>
-                </AnimatedSection>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12 flex justify-center">
-            <Button href="/creer">Commencer maintenant</Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== EXEMPLES ===== */}
-      <section className="relative section-spacing overflow-hidden bg-surface">
-        <div className="absolute inset-0 dot-pattern opacity-40" />
-        <div className="relative section-container">
-          <SectionHeading
-            label="Exemples"
-            title="Des sites qui ne se"
-            titleAccent="ressemblent pas"
-            description="Trois modèles, douze palettes de couleurs, plusieurs typographies et mises en page : chaque entreprise a son propre site."
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {demos.map((d, i) => (
-              <AnimatedSection key={d.slug} delay={i * 0.1}>
-                <Link href={`/demo/${d.slug}`} target="_blank" className="group block">
-                  <div className="overflow-hidden rounded-2xl border border-border/40 bg-background">
-                    <img src={d.img} alt={`Exemple : ${d.name}`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                  </div>
-                  <p className="mt-4 font-bold text-foreground group-hover:text-accent">{d.name}</p>
-                  <p className="text-xs text-muted">{d.label}</p>
-                </Link>
+                </article>
               </AnimatedSection>
             ))}
           </div>
-          <div className="mt-12 flex justify-center">
-            <Button href="/modeles" variant="secondary">
-              Voir tous les exemples
-            </Button>
-          </div>
         </div>
       </section>
 
-      {/* ===== TARIF ===== */}
-      <section id="tarif" className="relative section-spacing scroll-mt-24">
-        <div className="section-container">
+      {/* ===== LAUNCHER ===== */}
+      <section id="launcher" className="relative section-spacing scroll-mt-24 bg-surface">
+        <div className="absolute inset-0 dot-pattern opacity-40" />
+        <div className="relative section-container">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <AnimatedSection direction="left">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Tarif</span>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Bientôt</span>
               <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-                Un prix simple, <span className="gradient-text">sans surprise</span>
+                Le launcher <span className="gradient-text">Tommy Studio</span>
               </h2>
               <p className="mt-6 text-base leading-relaxed text-muted">
-                Pas d’abonnement mensuel, pas de frais cachés, sans engagement. Vous créez et vous essayez gratuitement, vous payez uniquement pour publier.
+                Une seule application pour installer, lancer et mettre à jour tous nos jeux sur PC. Tu joues à Cavale ? Tu découvriras les prochains jeux du studio dès leur sortie.
               </p>
               <ul className="mt-8 space-y-4">
-                {included.map((item) => (
+                {launcherPoints.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-muted">
                     <svg className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -175,24 +148,51 @@ export default function Home() {
               </ul>
             </AnimatedSection>
             <AnimatedSection direction="right" delay={0.1}>
-              <div className="gradient-border rounded-[2rem] bg-surface-light p-10 text-center glow sm:p-14">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Votre site</p>
-                <p className="mt-6 text-7xl font-black gradient-text">{formatEuro(SITE_PRICE)}</p>
-                <p className="mt-2 text-sm text-muted">la première année, à la publication</p>
-                <div className="mx-auto mt-8 max-w-xs space-y-2 border-t border-border/40 pt-6 text-sm text-muted">
-                  <p>Hébergement compris la 1re année</p>
-                  <p>Puis {formatEuro(HOSTING_RENEWAL_PRICE)} par an, sans engagement</p>
-                  <p>Création et aperçu gratuits</p>
-                  <p className="font-semibold text-foreground">Satisfait ou remboursé {GUARANTEE_DAYS} jours</p>
-                  <p className="text-xs text-muted">Réservé aux professionnels (SIRET demandé)</p>
+              <div className="gradient-border rounded-[2rem] bg-surface-light p-8 glow sm:p-10">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Windows 10 / 11</p>
+                <div className="mt-6 space-y-3">
+                  {GAMES.map((g) => (
+                    <div key={g.slug} className="flex items-center gap-4 rounded-2xl border border-border/40 bg-background/60 p-3">
+                      <Image src={g.icon} alt="" width={44} height={44} className="h-11 w-11 rounded-xl" />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-bold text-foreground">{g.name}</p>
+                        <p className="truncate text-xs text-muted">{g.genre}</p>
+                      </div>
+                      <span className="rounded-full bg-accent-dark/80 px-4 py-1.5 text-xs font-semibold text-white">Jouer</span>
+                    </div>
+                  ))}
+                  <div className="flex items-center gap-4 rounded-2xl border border-dashed border-border/60 p-3 text-sm text-muted">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border/50 text-lg">+</span>
+                    Les prochains jeux du studio
+                  </div>
                 </div>
-                <div className="mt-10">
-                  <Button href="/creer" size="lg" className="w-full justify-center">
-                    Créer mon site
-                  </Button>
-                </div>
+                <p className="mt-8 text-center text-sm text-muted">
+                  Pour être prévenu de sa sortie,{' '}
+                  <a href={DISCORD_URL} target="_blank" rel="noopener" className="font-semibold text-accent hover:text-accent-light">
+                    rejoins le Discord
+                  </a>
+                  .
+                </p>
               </div>
             </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== VALEURS ===== */}
+      <section className="relative section-spacing">
+        <div className="section-container">
+          <SectionHeading label="Notre façon de faire" title="Des jeux pour" titleAccent="les joueurs" />
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {values.map((v, i) => (
+              <AnimatedSection key={v.title} delay={i * 0.08} className="h-full">
+                <div className="h-full rounded-2xl border border-border/30 bg-surface-light p-7">
+                  <span className="text-5xl font-black gradient-text opacity-40 leading-none">{i + 1}</span>
+                  <h3 className="mt-5 text-base font-bold text-foreground">{v.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{v.text}</p>
+                </div>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
       </section>
@@ -206,17 +206,14 @@ export default function Home() {
             </div>
             <AnimatedSection>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Derrière Tommy Studio</span>
-              <h2 className="mt-4 text-2xl font-extrabold text-foreground sm:text-3xl">Une vraie personne, à Caen</h2>
+              <h2 className="mt-4 text-2xl font-extrabold text-foreground sm:text-3xl">Un développeur indépendant, à Caen</h2>
               <p className="mt-5 text-base leading-relaxed text-muted">
-                Je m’appelle Thomas. J’ai d’abord créé des sites sur mesure pour des artisans, puis j’ai construit Tommy Studio pour que chacun puisse avoir un
-                site professionnel sans rendez-vous et à petit prix. Une question ? C’est moi qui vous réponds.
+                Je m’appelle Thomas. Je conçois, développe et mets à jour moi-même chaque jeu du studio, avec l’aide des joueurs : une idée, un bug, une map
+                que tu voudrais voir ? Passe sur le Discord, c’est moi qui te réponds.
               </p>
               <div className="mt-6 flex flex-wrap gap-3 text-sm">
-                <a href={whatsappUrl()} target="_blank" rel="noopener" className="rounded-full bg-[#1f8f4e] px-5 py-2.5 font-semibold text-white hover:bg-[#187a42]">
-                  Écrire sur WhatsApp
-                </a>
-                <a href="tel:+33612941125" className="rounded-full border border-border/50 px-5 py-2.5 text-muted hover:text-foreground">
-                  06 12 94 11 25
+                <a href={DISCORD_URL} target="_blank" rel="noopener" className="rounded-full bg-[#5865f2] px-5 py-2.5 font-semibold text-white hover:bg-[#4752c4]">
+                  Rejoindre le Discord
                 </a>
                 <a href="mailto:thomas@tommy-studio.pro" className="rounded-full border border-border/50 px-5 py-2.5 text-muted hover:text-foreground">
                   thomas@tommy-studio.pro
@@ -227,37 +224,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== FAQ ===== */}
-      <section className="relative section-spacing">
-        <div className="section-container !max-w-3xl">
-          <SectionHeading label="Questions fréquentes" title="Tout ce que vous voulez" titleAccent="savoir" />
-          <div className="mt-12 divide-y divide-border/30 rounded-2xl border border-border/30 bg-surface-light">
-            {faq.map((item) => (
-              <details key={item.q} className="group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">
-                  {item.q}
-                  <span className="text-accent transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== CTA ===== */}
-      <section className="relative section-spacing pt-0">
+      <section className="relative section-spacing">
         <div className="section-container">
           <div className="gradient-border relative overflow-hidden rounded-[2rem] bg-surface p-10 text-center sm:p-16">
             <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              Lancez votre site
+              Prêt à jouer ?
               <br />
-              <span className="gradient-text">dès aujourd’hui.</span>
+              <span className="gradient-text">C’est gratuit.</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-base text-muted">Créez-le maintenant, regardez l’aperçu, et ne payez que s’il vous plaît.</p>
-            <div className="mt-10 flex justify-center">
-              <Button href="/creer" size="lg">
-                Créer mon site
+            <p className="mx-auto mt-6 max-w-xl text-base text-muted">Lance une partie de Cavale sur ton PC, ou de KUBB: Kings sur ton téléphone.</p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Button href={cavale.play.href} size="lg" external>
+                Télécharger Cavale
+              </Button>
+              <Button href={kubb.play.href} variant="secondary" size="lg" external>
+                Jouer à KUBB: Kings
               </Button>
             </div>
           </div>

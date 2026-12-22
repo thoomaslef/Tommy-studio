@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
-  // L'aperçu du configurateur est affiché en iframe sur le même domaine : seules nos propres pages peuvent nous encadrer
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -12,26 +11,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [
-      { source: '/:path*', headers: securityHeaders },
-      // Pages portant le lien privé dans l'adresse : jamais transmis aux sites externes (Stripe, Google…)
-      { source: '/creer/:token', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
-      { source: '/apercu/:id', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
-      // Source de l'export ZIP : jamais indexée (la copie du client l'est, pas cette page)
-      { source: '/export/:id', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
-    ];
+    return [{ source: '/:path*', headers: securityHeaders }];
   },
-  // Anciennes pages de l'offre précédente : on renvoie vers leur équivalent actuel
+  // Pages de l'ancien service de création de sites (retiré) : vers l'accueil du studio
   async redirects() {
-    return [
-      { source: '/start-project', destination: '/creer', permanent: true },
-      { source: '/commande/:path*', destination: '/creer', permanent: true },
-      { source: '/envoi-fichiers', destination: '/creer', permanent: true },
-      { source: '/portfolio', destination: '/', permanent: true },
-      { source: '/services', destination: '/#tarif', permanent: true },
-      { source: '/creation-site-web-caen', destination: '/', permanent: true },
-      { source: '/creation-site-web-normandie', destination: '/', permanent: true },
-    ];
+    const old = ['/creer/:path*', '/modeles', '/site-internet/:path*', '/cgv', '/paiement/:path*', '/demo/:path*', '/apercu/:path*',
+      '/s/:path*', '/export/:path*', '/domaine/:path*', '/start-project', '/commande/:path*', '/envoi-fichiers', '/portfolio',
+      '/services', '/creation-site-web-caen', '/creation-site-web-normandie'];
+    return old.map((source) => ({ source, destination: '/', permanent: true }));
   },
 };
 

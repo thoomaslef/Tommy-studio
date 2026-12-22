@@ -11,6 +11,8 @@ interface ButtonProps {
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   icon?: boolean;
+  /** Lien vers un autre site : s'ouvre dans un nouvel onglet */
+  external?: boolean;
 }
 
 export default function Button({
@@ -20,6 +22,7 @@ export default function Button({
   size = 'md',
   className = '',
   icon = true,
+  external = false,
 }: ButtonProps) {
   const sizes = {
     sm: 'px-6 py-2.5 text-xs',
@@ -44,7 +47,8 @@ export default function Button({
     >
       <Link
         href={href}
-        className={`inline-flex items-center justify-center gap-2 rounded-full transition-all duration-300 ${sizes[size]} ${variants[variant]} ${className}`}
+        {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+        className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full transition-all duration-300 ${sizes[size]} ${variants[variant]} ${className}`}
       >
         {variant === 'primary' && (
           <>

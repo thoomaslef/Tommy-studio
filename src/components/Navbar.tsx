@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { DISCORD_URL } from '@/lib/games';
+
 const navLinks = [
   { href: '/', label: 'Accueil' },
-  { href: '/modeles', label: 'Exemples' },
-  { href: '/#tarif', label: 'Tarif' },
+  { href: '/#jeux', label: 'Nos jeux' },
+  { href: '/#launcher', label: 'Launcher' },
 ];
 
 export default function Navbar() {
@@ -58,7 +60,7 @@ export default function Navbar() {
                 Tommy <span className="gradient-text">Studio</span>
               </span>
               <span className="text-[10px] font-medium tracking-widest uppercase text-muted">
-                Création de sites web
+                Studio de jeux vidéo
               </span>
             </div>
           </Link>
@@ -90,18 +92,20 @@ export default function Navbar() {
             <div className="ml-3 h-5 w-px bg-border" />
 
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <Link
-                href="/creer"
+              <a
+                href={DISCORD_URL}
+                target="_blank"
+                rel="noopener"
                 className="ml-3 group relative inline-flex items-center gap-2 rounded-full bg-accent-dark px-7 py-3 text-sm font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-accent/30"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-accent-light to-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 <span className="relative flex items-center gap-2">
-                  Créer mon site
+                  Rejoindre le Discord
                   <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
                 </span>
-              </Link>
+              </a>
             </motion.div>
           </div>
 
@@ -183,16 +187,18 @@ export default function Navbar() {
                 transition={{ delay: 0.3, duration: 0.4 }}
                 className="mt-4 w-full max-w-sm"
               >
-                <Link
-                  href="/creer"
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener"
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-2xl bg-accent-dark px-6 py-5 text-lg font-semibold text-white transition-all hover:bg-accent-light"
                 >
-                  Créer mon site
+                  Rejoindre le Discord
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
-                </Link>
+                </a>
               </motion.div>
 
               {/* Bottom info */}

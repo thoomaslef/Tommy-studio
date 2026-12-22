@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    description: 'Tous les projets de Thomas Lefevre : Tommy Studio, Tommy Prospector, KUBB: Kings et Cavale.',
+    description: 'Tous les projets de Thomas Lefevre : Tommy Studio, Cavale, KUBB: Kings et Tommy Prospector.',
     path: '/liens',
     shareTitle: 'Thomas Lefevre — mes projets',
   }),
@@ -17,7 +17,7 @@ type Project = { name: string; text: string; href: string; icon: ReactNode };
 const PROJECTS: Project[] = [
   {
     name: 'Tommy Studio',
-    text: 'Le site de votre entreprise du bâtiment, prêt en 10 minutes.',
+    text: 'Mon studio de jeux vidéo indépendant : tous mes jeux, au même endroit.',
     href: '/',
     icon: (
       <span className="flex h-full w-full items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-xl font-black">
@@ -34,13 +34,13 @@ const PROJECTS: Project[] = [
   {
     name: 'KUBB: Kings',
     text: 'Le jeu de Kubb sur mobile : solo contre l’IA, à plusieurs ou en ligne.',
-    href: 'https://thoomaslef.github.io/kubb-kings/',
+    href: '/jeux/kubb-kings',
     icon: <Image src="/liens/kubb-kings.png" alt="" width={56} height={56} className="h-full w-full rounded-2xl" />,
   },
   {
     name: 'Cavale',
     text: 'FPS d’arène gratuit pour Windows : l’Unité contre la Résistance, jusqu’à 10 joueurs en ligne.',
-    href: 'https://cavale-nine.vercel.app',
+    href: '/jeux/cavale',
     icon: <Image src="/liens/cavale.png" alt="" width={56} height={56} className="h-full w-full rounded-2xl" />,
   },
 ];
