@@ -15,9 +15,10 @@ export const metadata = pageMetadata({
 
 const launcherPoints = [
   'Tous les jeux du studio au même endroit, installés en un clic',
-  'Les mises à jour se font toutes seules, pour chaque jeu',
-  'Les nouveaux jeux y apparaissent dès leur sortie',
-  'Gratuit, léger, sans compte obligatoire',
+  'Les mises à jour se font toutes seules, et un téléchargement coupé reprend où il en était',
+  'Les nouveautés de chaque version et ton temps de jeu',
+  'Un fichier abîmé ? Le launcher vérifie le jeu et le répare',
+  'Gratuit, léger, sans compte, en français et en anglais',
 ];
 
 const values = [
@@ -128,7 +129,7 @@ export default function Home() {
       <section id="launcher" className="relative section-spacing scroll-mt-24 bg-surface">
         <div className="absolute inset-0 dot-pattern opacity-40" />
         <div className="relative section-container">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.35fr]">
             <AnimatedSection direction="left">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Nouveau</span>
               <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -157,25 +158,16 @@ export default function Home() {
               </ul>
             </AnimatedSection>
             <AnimatedSection direction="right" delay={0.1}>
-              <div className="gradient-border rounded-[2rem] bg-surface-light p-8 glow sm:p-10">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Windows 10 / 11</p>
-                <div className="mt-6 space-y-3">
-                  {GAMES.map((g) => (
-                    <div key={g.slug} className="flex items-center gap-4 rounded-2xl border border-border/40 bg-background/60 p-3">
-                      <Image src={g.icon} alt="" width={44} height={44} className="h-11 w-11 rounded-xl" />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-bold text-foreground">{g.name}</p>
-                        <p className="truncate text-xs text-muted">{g.genre}</p>
-                      </div>
-                      <span className="rounded-full bg-accent-dark/80 px-4 py-1.5 text-xs font-semibold text-white">Jouer</span>
-                    </div>
-                  ))}
-                  <div className="flex items-center gap-4 rounded-2xl border border-dashed border-border/60 p-3 text-sm text-muted">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border/50 text-lg">+</span>
-                    Les prochains jeux du studio
-                  </div>
-                </div>
-                <p className="mt-8 text-center text-xs leading-relaxed text-muted">
+              <div className="gradient-border rounded-[2rem] bg-surface-light p-4 glow sm:p-6">
+                <Image
+                  src="/launcher/launcher.webp"
+                  alt="Le launcher : la bibliothèque de jeux, la fiche de Cavale et ses nouveautés"
+                  width={1180}
+                  height={720}
+                  sizes="(min-width: 1024px) 40rem, 100vw"
+                  className="h-auto w-full rounded-xl border border-border/40"
+                />
+                <p className="mt-6 text-center text-xs leading-relaxed text-muted">
                   Lance TommyLauncher-Setup.exe : l&apos;installation prend quelques secondes, sans droits administrateur. Si Windows affiche
                   « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même ».
                 </p>
