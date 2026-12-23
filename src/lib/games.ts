@@ -57,7 +57,7 @@ export const GAMES: Game[] = [
     shots: [
       { src: '/jeux/cavale/convoi.webp', alt: 'Le Convoi, sur la map Gare de Triage', w: 1280, h: 720 },
       { src: '/jeux/cavale/cratere.webp', alt: 'Règlement de comptes sur la map Cratère', w: 1280, h: 720 },
-      { src: '/jeux/cavale/legendaire.webp', alt: 'Tenue légendaire Étincelle', w: 1280, h: 720 },
+      { src: '/jeux/cavale/legendaire.webp', alt: 'Tenue Étincelle, dans le camp de la Résistance', w: 1280, h: 720 },
       { src: '/jeux/cavale/go.webp', alt: 'Début de manche en Binômes', w: 1280, h: 720 },
       { src: '/jeux/cavale/piliers.webp', alt: 'Règlement de comptes sur la map Pillar', w: 1280, h: 720 },
       { src: '/jeux/cavale/accueil.webp', alt: 'L’accueil du jeu', w: 1280, h: 720 },
