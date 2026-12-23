@@ -2,9 +2,11 @@ import { GAMES, type Game } from '@/lib/games';
 import { LAUNCHER } from '@/lib/launcher';
 
 /** Catalogue lu par le launcher : les jeux du site, avec la dernière version de chaque jeu PC et ses
- *  nouveautés (relues dans son version.json toutes les 10 minutes). */
-export const dynamic = 'force-static';
-export const revalidate = 600;
+ *  nouveautés, relues dans son version.json. Réponse gardée une minute par le CDN, jamais plus : avec une
+ *  page statique, le premier launcher ouvert après une sortie recevait encore l'ancienne version. */
+export const dynamic = 'force-dynamic';
+
+const CACHE = { 'Cache-Control': 'public, max-age=0, must-revalidate', 'CDN-Cache-Control': 'public, s-maxage=60' };
 
 const SITE = 'https://www.tommy-studio.pro';
 
@@ -27,7 +29,7 @@ async function latest(w: NonNullable<Game['windows']>): Promise<Release> {
   // Site du jeu injoignable : version connue au moment de la publication.
   const known: Release = { version: w.fallbackVersion, zip: w.zip, sizeMb: w.sizeMb, sha256: '', notes: [] };
   try {
-    const res = await fetch(w.versionUrl, { next: { revalidate: 600 } });
+    const res = await fetch(w.versionUrl, { cache: 'no-store', signal: AbortSignal.timeout(4000) });
     if (!res.ok) return known;
     const v = (await res.json()) as Record<string, unknown>;
     if (!isVersion(v.version)) return known;
@@ -67,9 +69,10 @@ export async function GET() {
       };
     }),
   );
-  return Response.json({
+  const body = {
     format: 1,
     launcher: { version: LAUNCHER.version, moteur: LAUNCHER.engine, zip: LAUNCHER.zip, sha256: LAUNCHER.sha256, page: LAUNCHER.page },
     jeux,
-  });
+  };
+  return Response.json(body, { headers: CACHE });
 }
