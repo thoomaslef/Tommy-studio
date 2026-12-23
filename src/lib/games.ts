@@ -28,6 +28,9 @@ export type Game = {
    *  du version.json du jeu pour connaître la dernière version), ou jeu à ouvrir dans le navigateur. */
   windows?: { zip: string; exe: string; versionUrl: string; fallbackVersion: string; sizeMb: number };
   web?: string;
+  /** Launcher : couleur du jeu (boutons, titres) et fiche en anglais */
+  color: string;
+  en: { tagline: string; genre: string; status: string; about: string[] };
 };
 
 export const DISCORD_URL = 'https://discord.gg/aj9rHRDNE';
@@ -71,8 +74,18 @@ export const GAMES: Game[] = [
       zip: 'https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip',
       exe: 'Cavale.exe',
       versionUrl: 'https://cavale-nine.vercel.app/version.json',
-      fallbackVersion: '0.9.14',
+      fallbackVersion: '0.9.15',
       sizeMb: 179,
+    },
+    color: '#FFD400',
+    en: {
+      tagline: 'The fast arena FPS: the Unit against the Resistance, from duels to 5v5.',
+      genre: 'Arena FPS',
+      status: 'Early access',
+      about: [
+        'Jump, glide, sprint, bounce off walls: in Cavale, it’s all about skill. Your weapon depends on the ground under your feet, and both factions are perfectly balanced.',
+        'Play against bots, host your own game or join one online with up to 10 players, with text and voice chat. Free, no account and no ads: the shop only sells looks.',
+      ],
     },
     facts: [
       ['Plateforme', 'Windows 10 / 11'],
@@ -109,6 +122,16 @@ export const GAMES: Game[] = [
     play: { label: 'Jouer dans le navigateur', href: 'https://thoomaslef.github.io/kubb-kings/' },
     links: [],
     web: 'https://thoomaslef.github.io/kubb-kings/',
+    color: '#34D399',
+    en: {
+      tagline: 'The Swedish throwing duel on your phone: knock down the enemy kubbs, then the king.',
+      genre: 'Skill game',
+      status: 'Available',
+      about: [
+        'Inspired by Kubb, the Swedish lawn game: two teams throw sticks to knock down the opposing blocks, then the king. A single swipe does it all: its direction sets the angle, its length the power, and its curve the spin.',
+        'Play alone against the AI, with two or four players on the same phone, in a local tournament or online against a friend. Nothing to install: the game opens right in your browser.',
+      ],
+    },
     facts: [
       ['Plateforme', 'Téléphone (et navigateur)'],
       ['Joueurs', '1 à 4 sur le même téléphone, 2 en ligne'],
