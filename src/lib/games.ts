@@ -74,8 +74,8 @@ export const GAMES: Game[] = [
       zip: 'https://github.com/thoomaslef/cavale/releases/latest/download/Cavale-windows.zip',
       exe: 'Cavale.exe',
       versionUrl: 'https://cavale-nine.vercel.app/version.json',
-      fallbackVersion: '0.9.15',
-      sizeMb: 179,
+      fallbackVersion: '0.9.16',
+      sizeMb: 201,
     },
     color: '#FFD400',
     en: {
