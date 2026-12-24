@@ -72,7 +72,7 @@ const fr = {
     ],
     more: 'À ramasser sur les maps',
     extra: [
-      { img: 'katana', name: 'Katana', text: 'Bondis et tranche.' },
+      { img: 'katana', name: 'Katana', text: 'Bondis, tranche, et renvoie les tirs au bon moment.' },
       { img: 'tempete', name: 'Tempête', text: 'Fusil d’assaut, 30 balles.' },
       { img: 'arc', name: 'Canon Arc', text: 'Un arc électrique qui s’accroche à la cible.' },
     ],
@@ -178,7 +178,7 @@ const en: typeof fr = {
     ],
     more: 'Up for grabs on the maps',
     extra: [
-      { img: 'katana', name: 'Katana', text: 'Lunge in and slice.' },
+      { img: 'katana', name: 'Katana', text: 'Lunge in, slice, and deflect shots with good timing.' },
       { img: 'tempete', name: 'Storm', text: 'Assault rifle, 30 rounds.' },
       { img: 'arc', name: 'Arc Cannon', text: 'An electric arc that latches onto its target.' },
     ],

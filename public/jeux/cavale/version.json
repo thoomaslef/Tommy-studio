@@ -1,11 +1,28 @@
 {
- "version": "0.9.16",
+ "version": "0.9.17",
  "moteur": "4.7.1",
- "sha256": "8218b234694862d5a7574dc7bef845969da52246e3cded0b9e03644f31bdbd4a",
+ "sha256": "d633fd82030b3fe22c4f8be07b225195bb74678cb714f7abe9842fbbf9c332c5",
  "url": "https://www.tommy-studio.pro/jeux/cavale#telecharger",
  "taille_mo": 201,
- "sha256_zip": "fe2e37840686078188d7a1df0ad315ca2e2757d92792f08007d124fd80d8dad5",
+ "sha256_zip": "38ef01606a4b3e7b31b983931c360f2b943cbed31b902c167cbf4f7fb20a118e",
  "notes": [
+  {
+   "version": "0.9.17",
+   "fr": [
+    "Katana : clic droit pour parer. Lève la lame juste avant l'impact et la roquette, la Nova, la grenade, le tir de Rail ou la balle repart là où tu vises",
+    "Tutoriel : une étape pour s'entraîner à renvoyer une roquette",
+    "Nouvelle arme : le Bélier, un fusil à pompe à 6 cartouches, dévastateur de près et presque inoffensif de loin. Il se pose sur les maps avec l'éditeur",
+    "Bélier : 3 succès, un défi du jour et un défi de la semaine",
+    "Forest : deux katanas à ramasser, un par joueur"
+   ],
+   "en": [
+    "Katana: right-click to parry. Raise the blade just before impact and the rocket, Nova, grenade, Rail shot or bullet flies back where you aim",
+    "Tutorial: a step to practice deflecting a rocket",
+    "New weapon: the Ram, a 6-shell pump shotgun, devastating up close and almost harmless from afar. Place it on maps with the editor",
+    "Ram: 3 achievements, a daily challenge and a weekly challenge",
+    "Forest: two katanas to pick up, one for each player"
+   ]
+  },
   {
    "version": "0.9.16",
    "fr": [
