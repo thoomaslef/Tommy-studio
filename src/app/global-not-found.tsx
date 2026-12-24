@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import RootHtml from '@/components/RootHtml';
 import { DISCORD_URL } from '@/lib/games';
 
 export const metadata = { title: 'Page introuvable — Tommy Studio', robots: { index: false } };
 
-export default function NotFound() {
+/** Toute adresse inconnue. Le site a une mise en page racine par langue : ce fichier rend donc le document entier. */
+export default function GlobalNotFound() {
   return (
+    <RootHtml lang="fr">
     <main className="flex min-h-screen items-center justify-center px-4 py-16">
       <div className="w-full max-w-md text-center">
         <p className="text-6xl font-black gradient-text">404</p>
@@ -26,5 +29,6 @@ export default function NotFound() {
         </p>
       </div>
     </main>
+    </RootHtml>
   );
 }

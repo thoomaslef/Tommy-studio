@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GAMES.map((g) => ({ slug: g.slug }));
+  return GAMES.filter((g) => g.page).map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const g = gameBySlug(slug);
-  if (!g) notFound();
+  if (!g?.page) notFound();
+  const { features, shots, portrait, links, facts } = g.page;
   const others = GAMES.filter((o) => o.slug !== g.slug);
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -48,7 +49,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern" />
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent" />
-        <div className={`relative section-container grid items-center gap-10 pt-28 pb-14 sm:pt-36 ${g.portrait ? 'lg:grid-cols-[1.3fr_1fr]' : 'lg:grid-cols-2'} lg:gap-14`}>
+        <div className={`relative section-container grid items-center gap-10 pt-28 pb-14 sm:pt-36 ${portrait ? 'lg:grid-cols-[1.3fr_1fr]' : 'lg:grid-cols-2'} lg:gap-14`}>
           <div className="text-center lg:text-left">
             <Link href="/#jeux" className="text-xs font-semibold text-muted hover:text-foreground">
               ← Tous nos jeux
@@ -72,9 +73,9 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
               </Button>
             </div>
           </div>
-          {g.portrait ? (
+          {portrait ? (
             <div className="mx-auto flex w-full max-w-sm justify-center gap-3">
-              {g.shots.slice(0, 2).map((s, i) => (
+              {shots.slice(0, 2).map((s, i) => (
                 <div key={s.src} className={`w-1/2 overflow-hidden rounded-[1.6rem] border border-white/10 bg-surface shadow-2xl shadow-black/50 ${i === 1 ? '-translate-y-6' : 'translate-y-6'}`}>
                   <Image src={s.src} alt={s.alt} width={s.w} height={s.h} priority sizes="200px" className="block w-full" />
                 </div>
@@ -102,7 +103,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
             </AnimatedSection>
             <AnimatedSection delay={0.1}>
               <dl className="gradient-border rounded-[1.6rem] bg-surface-light p-7">
-                {g.facts.map(([k, v]) => (
+                {facts.map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6 border-b border-border/30 py-3 text-sm last:border-0">
                     <dt className="text-muted">{k}</dt>
                     <dd className="text-right font-semibold text-foreground">{v}</dd>
@@ -119,8 +120,8 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
         <div className="absolute inset-0 dot-pattern opacity-40" />
         <div className="relative section-container">
           <SectionHeading label="Points forts" title="Ce qui t’attend dans" titleAccent={g.name} />
-          <div className={`mt-14 grid gap-5 sm:grid-cols-2 ${g.features.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
-            {g.features.map((f, i) => (
+          <div className={`mt-14 grid gap-5 sm:grid-cols-2 ${features.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+            {features.map((f, i) => (
               <AnimatedSection key={f.title} delay={i * 0.06} className="h-full">
                 <div className="h-full rounded-2xl border border-border/30 bg-surface-light p-7">
                   <h3 className="text-base font-bold text-foreground">{f.title}</h3>
@@ -136,12 +137,12 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
       <section className="relative section-spacing">
         <div className="section-container">
           <SectionHeading label="Images" title="Captures" titleAccent="du jeu" />
-          <div className={`mt-14 grid gap-6 ${g.portrait ? 'grid-cols-2 sm:grid-cols-3 mx-auto max-w-3xl' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
-            {g.shots.map((s, i) => (
+          <div className={`mt-14 grid gap-6 ${portrait ? 'grid-cols-2 sm:grid-cols-3 mx-auto max-w-3xl' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+            {shots.map((s, i) => (
               <AnimatedSection key={s.src} delay={i * 0.05}>
                 <figure>
                   <div className="overflow-hidden rounded-2xl border border-border/40 bg-background">
-                    <Image src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" sizes={g.portrait ? '260px' : '(min-width: 1024px) 380px, 100vw'} className="block w-full transition duration-500 hover:scale-[1.03]" />
+                    <Image src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" sizes={portrait ? '260px' : '(min-width: 1024px) 380px, 100vw'} className="block w-full transition duration-500 hover:scale-[1.03]" />
                   </div>
                   <figcaption className="mt-3 text-xs text-muted">{s.alt}</figcaption>
                 </figure>
@@ -163,7 +164,7 @@ export default async function GamePage({ params }: { params: Promise<{ slug: str
               <Button href={g.play.href} size="lg" external>
                 {g.play.label}
               </Button>
-              {g.links.map((l) => (
+              {links.map((l) => (
                 <Button key={l.href} href={l.href} variant="secondary" size="lg" external>
                   {l.label}
                 </Button>

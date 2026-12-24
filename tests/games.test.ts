@@ -12,7 +12,7 @@ describe('fiches des jeux', () => {
 
   it('pointent vers des images présentes dans public/', () => {
     for (const g of GAMES) {
-      for (const src of [g.cover.src, g.icon, ...g.shots.map((s) => s.src)]) {
+      for (const src of [g.cover.src, g.icon, ...(g.page?.shots ?? []).map((s) => s.src)]) {
         expect(existsSync(join(process.cwd(), 'public', src)), `${g.slug} : ${src}`).toBe(true);
       }
     }
@@ -20,9 +20,9 @@ describe('fiches des jeux', () => {
 
   it('ont un lien pour jouer et une présentation', () => {
     for (const g of GAMES) {
-      expect(g.play.href).toMatch(/^https:\/\//);
+      expect(g.play.href).toMatch(/^(https:\/\/|\/jeux\/)/);
       expect(g.about.length).toBeGreaterThan(0);
-      expect(g.features.length).toBeGreaterThan(2);
+      if (g.page) expect(g.page.features.length).toBeGreaterThan(2);
       expect(gameBySlug(g.slug)).toBe(g);
     }
   });

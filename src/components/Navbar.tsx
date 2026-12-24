@@ -5,15 +5,38 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import { DISCORD_URL } from '@/lib/games';
+import { DISCORD_URL } from '@/lib/links';
 
-const navLinks = [
-  { href: '/', label: 'Accueil' },
-  { href: '/#jeux', label: 'Nos jeux' },
-  { href: '/#launcher', label: 'Launcher' },
-];
+const TEXTS = {
+  fr: {
+    home: '/',
+    studio: 'Studio de jeux vidéo',
+    discord: 'Rejoindre le Discord',
+    open: 'Ouvrir le menu',
+    close: 'Fermer le menu',
+    links: [
+      { href: '/', label: 'Accueil' },
+      { href: '/#jeux', label: 'Nos jeux' },
+      { href: '/#launcher', label: 'Launcher' },
+    ],
+  },
+  en: {
+    home: '/en/games/cavale',
+    studio: 'Game studio',
+    discord: 'Join the Discord',
+    open: 'Open menu',
+    close: 'Close menu',
+    links: [
+      { href: '/en/games/cavale', label: 'Cavale' },
+      { href: '/en/games/cavale#telecharger', label: 'Download' },
+      { href: '/jeux/cavale', label: 'Français' },
+    ],
+  },
+};
 
-export default function Navbar() {
+export default function Navbar({ lang = 'fr' }: { lang?: 'fr' | 'en' }) {
+  const t = TEXTS[lang];
+  const navLinks = t.links;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -45,7 +68,7 @@ export default function Navbar() {
       <div className="relative section-container">
         <div className="flex h-18 items-center justify-between md:h-20">
           {/* Logo */}
-          <Link href="/" className="group relative z-50 flex items-center gap-2">
+          <Link href={t.home} className="group relative z-50 flex items-center gap-2">
             {/* Logo mark */}
             <motion.div
               whileHover={{ scale: 1.05, rotate: -3 }}
@@ -60,7 +83,7 @@ export default function Navbar() {
                 Tommy <span className="gradient-text">Studio</span>
               </span>
               <span className="text-[10px] font-medium tracking-widest uppercase text-muted">
-                Studio de jeux vidéo
+                {t.studio}
               </span>
             </div>
           </Link>
@@ -100,7 +123,7 @@ export default function Navbar() {
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-accent-light to-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 <span className="relative flex items-center gap-2">
-                  Rejoindre le Discord
+                  {t.discord}
                   <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>
@@ -113,7 +136,7 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="relative z-50 flex h-10 w-10 items-center justify-center rounded-lg border border-border/50 bg-surface/50 backdrop-blur-sm md:hidden"
-            aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={isOpen ? t.close : t.open}
             aria-expanded={isOpen}
           >
             <div className="flex flex-col items-center justify-center gap-[5px]">
@@ -194,7 +217,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-2xl bg-accent-dark px-6 py-5 text-lg font-semibold text-white transition-all hover:bg-accent-light"
                 >
-                  Rejoindre le Discord
+                  {t.discord}
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                   </svg>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import LegalPage from '@/components/LegalPage';
 
@@ -30,10 +31,10 @@ const sections = [
     title: '3. Nos jeux',
     body: (
       <p>
-        Chaque jeu a sa propre politique de confidentialité, accessible depuis le jeu ou son site (par exemple pour Cavale :{' '}
-        <a href="https://cavale-nine.vercel.app/confidentialite/" target="_blank" rel="noopener" className="text-accent hover:text-accent-light">
-          cavale-nine.vercel.app/confidentialite
-        </a>
+        Chaque jeu a sa propre politique de confidentialité, accessible depuis sa page (par exemple :{' '}
+        <Link href="/jeux/cavale/confidentialite" className="text-accent hover:text-accent-light">
+          confidentialité de Cavale
+        </Link>
         ). Les liens vers les jeux, Discord ou itch.io mènent vers des sites qui ont leurs propres règles.
       </p>
     ),
@@ -54,5 +55,5 @@ const sections = [
 ];
 
 export default function PolitiqueConfidentialitePage() {
-  return <LegalPage eyebrow="Vos données" title="Politique de confidentialité" updated="22 décembre 2026" sections={sections} />;
+  return <LegalPage eyebrow="Vos données" title="Politique de confidentialité" updated="24 décembre 2026" sections={sections} />;
 }

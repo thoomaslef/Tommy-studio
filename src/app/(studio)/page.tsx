@@ -29,6 +29,7 @@ const values = [
 
 export default function Home() {
   const [cavale, kubb] = GAMES;
+  const phone = kubb.page!.shots[0];
   return (
     <>
       {/* ===== HERO ===== */}
@@ -70,7 +71,7 @@ export default function Home() {
               href={`/jeux/${kubb.slug}`}
               className="absolute -bottom-2 right-3 w-[28%] overflow-hidden rounded-[1.4rem] border border-white/10 bg-surface shadow-2xl shadow-black/60 animate-float-slow sm:right-6"
             >
-              <Image src={kubb.shots[0].src} alt={kubb.shots[0].alt} width={kubb.shots[0].w} height={kubb.shots[0].h} sizes="160px" className="block w-full" />
+              <Image src={phone.src} alt={phone.alt} width={phone.w} height={phone.h} sizes="160px" className="block w-full" />
             </Link>
           </div>
         </div>
@@ -110,7 +111,7 @@ export default function Home() {
                     </div>
                     <p className="mt-5 flex-1 text-sm leading-relaxed text-muted">{g.tagline}</p>
                     <div className="mt-7 flex flex-wrap gap-3">
-                      <Button href={g.play.href} size="sm" external>
+                      <Button href={g.play.href} size="sm" external={g.play.href.startsWith('http')}>
                         {g.play.label}
                       </Button>
                       <Button href={`/jeux/${g.slug}`} variant="secondary" size="sm">
@@ -233,7 +234,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base text-muted">Lance une partie de Cavale sur ton PC, ou de KUBB: Kings sur ton téléphone.</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-              <Button href={cavale.play.href} size="lg" external>
+              <Button href={cavale.play.href} size="lg">
                 Télécharger Cavale
               </Button>
               <Button href={kubb.play.href} variant="secondary" size="lg" external>

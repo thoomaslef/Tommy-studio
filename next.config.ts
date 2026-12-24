@@ -10,7 +10,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  experimental: { agentUpgrade: 'security' },
+  experimental: { agentUpgrade: 'security', globalNotFound: true },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
@@ -19,7 +19,11 @@ const nextConfig: NextConfig = {
     const old = ['/creer/:path*', '/modeles', '/site-internet/:path*', '/cgv', '/paiement/:path*', '/demo/:path*', '/apercu/:path*',
       '/s/:path*', '/export/:path*', '/domaine/:path*', '/start-project', '/commande/:path*', '/envoi-fichiers', '/portfolio',
       '/services', '/creation-site-web-caen', '/creation-site-web-normandie'];
-    return old.map((source) => ({ source, destination: '/', permanent: true }));
+    return [
+      ...old.map((source) => ({ source, destination: '/', permanent: true })),
+      // Seule la page de Cavale existe en anglais
+      { source: '/en', destination: '/en/games/cavale', permanent: false },
+    ];
   },
 };
 

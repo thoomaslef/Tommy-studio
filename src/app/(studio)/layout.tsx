@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import RootHtml from '@/components/RootHtml';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Script from 'next/script';
@@ -41,13 +42,13 @@ export default function StudioLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
+    <RootHtml lang="fr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Mesure d'audience Vercel : sans cookie */}
       <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       <Navbar />
       <main className="w-full">{children}</main>
       <Footer />
-    </>
+    </RootHtml>
   );
 }
