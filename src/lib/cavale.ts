@@ -7,14 +7,14 @@ export type Lang = 'fr' | 'en';
 const RELEASES = 'https://github.com/thoomaslef/cavale/releases';
 
 /** Espaces insécables du français : jamais de « : » ou de « » » seul en début de ligne. */
-const nbsp = (t: string) => t.replace(/« /g, '«\u00a0').replace(/ ([»:;?!%])/g, '\u00a0$1');
+export const nbsp = (t: string) => t.replace(/« /g, '«\u00a0').replace(/ ([»:;?!%])/g, '\u00a0$1');
 
 export const CAVALE = {
   version: release.version,
   sizeMb: release.taille_mo,
   sha256: release.sha256_zip,
   /** Nouveautés, la version la plus récente d'abord. */
-  notes: release.notes.map((n) => ({ ...n, fr: n.fr.map(nbsp) })),
+  notes: release.notes,
   zip: `${RELEASES}/latest/download/Cavale-windows.zip`,
   /** Archive de cette version précise : « latest » peut déjà pointer sur la suivante. */
   zipExact: `${RELEASES}/download/v${release.version}/Cavale-windows.zip`,

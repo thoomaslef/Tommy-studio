@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CAVALE, CAVALE_PATHS, CAVALE_TEXTS, MAPS, type Lang } from '@/lib/cavale';
+import { CAVALE, CAVALE_PATHS, CAVALE_TEXTS, MAPS, nbsp, type Lang } from '@/lib/cavale';
 import { DISCORD_URL } from '@/lib/links';
 import { cavaleFonts } from './fonts';
 import s from './cavale.module.css';
@@ -36,11 +36,11 @@ function withLinks(text: string, links: Record<string, ReactNode>) {
   return text.split(/(\{\w+\})/).map((part, i) => <span key={i}>{links[part.slice(1, -1)] ?? part}</span>);
 }
 
-function Notes({ items }: { items: string[] }) {
+function Notes({ items, lang }: { items: string[]; lang: Lang }) {
   return (
     <ul className={s.news}>
       {items.map((n) => (
-        <li key={n}>{n}</li>
+        <li key={n}>{lang === 'fr' ? nbsp(n) : n}</li>
       ))}
     </ul>
   );
@@ -199,11 +199,11 @@ export default function CavalePage({ lang }: { lang: Lang }) {
 
       <section id="nouveautes" className={`${s.wrap} ${s.section}`}>
         <h2>{t.news.title(last.version)}</h2>
-        <Notes items={last[lang].slice(0, 6)} />
+        <Notes items={last[lang].slice(0, 6)} lang={lang} />
         {last[lang].length > 6 && (
           <details className={s.more}>
             <summary>{t.news.all}</summary>
-            <Notes items={last[lang].slice(6)} />
+            <Notes items={last[lang].slice(6)} lang={lang} />
           </details>
         )}
         {older.length > 0 && (
@@ -214,7 +214,7 @@ export default function CavalePage({ lang }: { lang: Lang }) {
                 <summary>
                   {t.news.version} {n.version}
                 </summary>
-                <Notes items={n[lang]} />
+                <Notes items={n[lang]} lang={lang} />
               </details>
             ))}
           </div>
